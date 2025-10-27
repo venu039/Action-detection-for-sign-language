@@ -1,0 +1,4 @@
+- [ ] Update Home.tsx: Change name from "NARAM VENU" to "Likitha", update about text, change avatar initials to "L"
+- [x] Update Footer.tsx: Change name to "Kolluri Likitha", update phone to "9347998322", update email to "likithakolluri2@gmail.com"
+- [x] Update App.tsx: Remove the "/projects" route
+- [x] Update Home.tsx: Remove the "View My Work" link and button

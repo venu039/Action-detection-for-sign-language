@@ -1,0 +1,193 @@
+/* Neon Text Effect */
+.neon-text-blue {
+  color: #0af;
+  text-shadow:
+    0 0 5px rgba(0, 85, 255, 0.7),
+    0 0 10px rgba(0, 85, 255, 0.5),
+    0 0 15px rgba(0, 85, 255, 0.3),
+    0 0 20px rgba(0, 85, 255, 0.2);
+}
+
+.neon-text-cyan {
+  color: #0af;
+  text-shadow:
+    0 0 5px rgba(0, 85, 255, 0.7),
+    0 0 10px rgba(0, 85, 255, 0.5),
+    0 0 15px rgba(0, 85, 255, 0.3),
+    0 0 20px rgba(0, 85, 255, 0.2);
+}
+
+/* Removed galaxy background styles */
+
+/* Neon Box Effects */
+.neon-box-blue {
+  box-shadow:
+    0 0 5px rgba(0, 85, 255, 0.7),
+    0 0 10px rgba(0, 85, 255, 0.5);
+}
+
+.neon-box-cyan {
+  box-shadow:
+    0 0 5px rgba(0, 85, 255, 0.7),
+    0 0 10px rgba(0, 85, 255, 0.5);
+}
+
+/* Enhanced Flicker Animation */
+@keyframes flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 1;
+    text-shadow:
+      0 0 5px rgba(0, 85, 255, 0.7),
+      0 0 10px rgba(0, 85, 255, 0.5),
+      0 0 15px rgba(0, 85, 255, 0.3),
+      0 0 20px rgba(0, 85, 255, 0.2);
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.33;
+    text-shadow: none;
+  }
+}
+
+.flicker {
+  animation: flicker 2s linear forwards;
+}
+
+/* Enhanced Particles Background */
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.particles::before,
+.particles::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.particles::before {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(0, 85, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(0, 85, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: particleMove 20s linear infinite;
+}
+
+.particles::after {
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(0, 85, 255, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  animation: particleMove 15s linear infinite reverse;
+}
+
+@keyframes particleMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 50px 50px;
+  }
+}
+
+/* Enhanced Pulse Animation */
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 5px rgba(0, 85, 255, 0.7),
+      0 0 10px rgba(0, 85, 255, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 15px rgba(0, 85, 255, 0.9),
+      0 0 20px rgba(0, 85, 255, 0.7),
+      0 0 25px rgba(0, 85, 255, 0.5);
+    transform: scale(1.05);
+  }
+}
+
+.neon-pulse {
+  animation: neonPulse 2s infinite;
+}
+
+/* Enhanced Glow Animation */
+@keyframes glow {
+  0%, 100% {
+    text-shadow:
+      0 0 5px rgba(0, 85, 255, 0.7),
+      0 0 10px rgba(0, 85, 255, 0.5),
+      0 0 15px rgba(0, 85, 255, 0.3);
+    transform: translateY(0);
+  }
+  50% {
+    text-shadow:
+      0 0 10px rgba(0, 85, 255, 0.9),
+      0 0 20px rgba(0, 85, 255, 0.7),
+      0 0 30px rgba(0, 85, 255, 0.5),
+      0 0 40px rgba(0, 85, 255, 0.3);
+    transform: translateY(-2px);
+  }
+}
+
+.neon-glow {
+  animation: glow 2s infinite;
+}
+
+/* New Hover Effects */
+@keyframes neonHover {
+  0% {
+    box-shadow:
+      0 0 5px rgba(0, 85, 255, 0.7);
+  }
+  100% {
+    box-shadow:
+      0 0 15px rgba(0, 85, 255, 0.9),
+      0 0 20px rgba(0, 85, 255, 0.7),
+      0 0 25px rgba(0, 85, 255, 0.5);
+  }
+}
+
+.hover-neon {
+  transition: all 0.3s ease;
+}
+
+.hover-neon:hover {
+  animation: neonHover 0.3s forwards;
+}
+
+/* Text Reveal Animation */
+@keyframes textReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.text-reveal {
+  animation: textReveal 0.8s ease-out forwards;
+}
+
+/* Floating Animation */
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.floating {
+  animation: floating 3s ease-in-out infinite;
+}
