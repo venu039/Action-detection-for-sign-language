@@ -4,24 +4,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Space Grotesk', 'sans-serif'],
-      },
-      colors: {
-        neon: {
-          cyan: '#0ff',
-          pink: '#f0f',
-          yellow: '#ff0',
-        },
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       animation: {
-        pulse: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        bounce: 'bounce 1s infinite',
+        'bounce': 'bounce 1s infinite',
       },
       keyframes: {
-        pulse: {
-          '0%, 100%': { opacity: 1 },
-          '50%': { opacity: 0.7 },
-        },
         bounce: {
           '0%, 100%': {
             transform: 'translateY(-25%)',

@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom animations and styles */
+/* Monochrome animations and styles */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -29,6 +29,17 @@
   from {
     opacity: 0;
     transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
   }
   to {
     opacity: 1;
@@ -74,59 +85,53 @@
   }
 }
 
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
+@keyframes flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 1;
   }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-@keyframes rotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.4;
   }
 }
 
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.text-reveal {
+/* Animation classes */
+.fade-in-up {
   animation: fadeInUp 1s ease-out forwards;
+  opacity: 0;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.slide-in-from-left {
+  animation: slideInFromLeft 1s ease-out forwards;
+  opacity: 0;
 }
 
 .floating {
   animation: float 3s ease-in-out infinite;
 }
 
-.skill-card {
+.skill-bar {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.skill-item {
   animation: scaleIn 0.6s ease-out forwards;
   opacity: 0;
 }
 
-.about-card {
-  animation: slideInLeft 0.8s ease-out forwards;
-}
-
-.avatar-container {
-  animation: bounceIn 1s ease-out forwards;
-}
-
-.contact-section {
-  animation: slideInRight 0.8s ease-out forwards;
+.hero-title {
+  animation: fadeInUp 1.2s ease-out forwards;
+  opacity: 0;
 }
 
 .hero-subtitle {
@@ -139,63 +144,8 @@
   opacity: 0;
 }
 
-.skills-grid {
-  animation: fadeInUp 1s ease-out 0.8s forwards;
-  opacity: 0;
-}
-
-.contact-card {
-  animation: scaleIn 0.8s ease-out forwards;
-  opacity: 0;
-}
-
-.skill-hover {
-  transition: all 0.3s ease;
-}
-
-.skill-hover:hover {
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-}
-
-.about-text {
-  animation: fadeInUp 0.8s ease-out forwards;
-  opacity: 0;
-}
-
-.about-text:nth-child(1) {
-  animation-delay: 0.2s;
-}
-
-.about-text:nth-child(2) {
-  animation-delay: 0.4s;
-}
-
-.about-text:nth-child(3) {
-  animation-delay: 0.6s;
-}
-
-.skill-item {
-  animation: scaleIn 0.6s ease-out forwards;
-  opacity: 0;
-}
-
-.skill-item:nth-child(1) { animation-delay: 0.1s; }
-.skill-item:nth-child(2) { animation-delay: 0.2s; }
-.skill-item:nth-child(3) { animation-delay: 0.3s; }
-.skill-item:nth-child(4) { animation-delay: 0.4s; }
-.skill-item:nth-child(5) { animation-delay: 0.5s; }
-.skill-item:nth-child(6) { animation-delay: 0.6s; }
-.skill-item:nth-child(7) { animation-delay: 0.7s; }
-
-.section-title {
-  animation: fadeInUp 1s ease-out forwards;
-  opacity: 0;
-}
-
-.hero-title {
-  animation: fadeInUp 1.2s ease-out forwards;
-  opacity: 0;
+.flicker {
+  animation: flicker 2s linear forwards;
 }
 
 .scroll-indicator {
@@ -304,9 +254,5 @@
 
   .skill-item {
     animation-delay: 0.1s;
-  }
-
-  .skill-item:nth-child(n) {
-    animation-delay: calc(var(--i) * 0.1s);
   }
 }
