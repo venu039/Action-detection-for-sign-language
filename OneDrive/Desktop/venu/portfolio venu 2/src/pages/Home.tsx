@@ -22,7 +22,7 @@ const Home: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="relative min-h-screen flex flex-col items-center justify-center px-4 sm:px-6">
+      <div className="relative min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 pt-20">
         <div className="particles">
           <div className="particle"></div>
           <div className="particle"></div>
@@ -39,7 +39,7 @@ const Home: React.FC = () => {
             ref={textRef}
             className="hero-title text-4xl md:text-6xl lg:text-7xl font-bold mb-4 tracking-tight text-black"
           >
-            LIKITHA
+            K LIKITHA
           </h1>
           <h2 className="hero-subtitle text-xl md:text-2xl font-medium mb-8 text-gray-700">
             Software Developer
